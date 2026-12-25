@@ -3,747 +3,953 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Phan Chí Vỹ · Key Vault</title>
+  <title>Phan Chí Vỹ · Key WED HEHE</title>
   <style>
     :root {
-      --bg: #020510;
-      --panel: rgba(9, 19, 48, 0.72);
-      --panel-2: rgba(15, 31, 78, 0.86);
-      --line: rgba(125, 211, 252, 0.22);
-      --line-hi: rgba(186, 230, 253, 0.58);
-      --text: #f4f8ff;
-      --muted: #98b1dc;
+      --bg: #02040d;
+      --card: rgba(8, 17, 42, 0.72);
+      --card-strong: rgba(5, 11, 28, 0.9);
+      --line: rgba(56, 189, 248, 0.28);
+      --line-red: rgba(244, 63, 94, 0.35);
+      --text: #f3f8ff;
+      --muted: #8ea8d6;
       --cyan: #38bdf8;
-      --blue: #3b82f6;
-      --violet: #8b5cf6;
+      --blue: #2563eb;
       --red: #f43f5e;
       --gold: #fbbf24;
       --mint: #34d399;
-      --rose: #fb7185;
     }
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
 
     html, body {
-      margin: 0; min-height: 100%; color: var(--text); background: var(--bg); overflow-x: hidden;
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
     }
 
-    #galaxy { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    #galaxy {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
 
-    /* Topbar */
-    .top {
-      position: sticky; top: 0; z-index: 30;
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.38;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; left: -80px;
+      background: radial-gradient(circle, #0284c7, transparent 70%);
+    }
+    .orb-2 {
+      width: 280px; height: 280px;
+      bottom: -80px; right: -70px;
+      background: radial-gradient(circle, #e11d48, transparent 70%);
+      opacity: 0.24;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-      background: linear-gradient(180deg, rgba(2, 5, 16, 0.88), rgba(2, 5, 16, 0.35));
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(2, 5, 16, 0.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
     }
-    .top-in { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .avatar {
-      width: 40px; height: 40px; border-radius: 14px; flex-shrink: 0;
-      border: 1px solid rgba(186, 230, 253, 0.55);
-      background: radial-gradient(circle at 28% 22%, #38bdf8, #1d4ed8 56%, #070e24);
-      color: #fff; font-weight: 900; font-size: 0.9rem; display: grid; place-items: center; cursor: pointer;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
-    }
-    .brand-name {
-      font-weight: 900; font-size: 0.98rem; letter-spacing: -0.01em;
-      background: linear-gradient(90deg, #fff, #bae6fd 60%, #fda4af);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .brand-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .actions { display: flex; align-items: center; gap: 8px; }
+    .topbar-in {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .avatar-3d {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+      background: linear-gradient(145deg, #38bdf8, #1d4ed8 55%, #070e24);
+      border: 1px solid rgba(186, 230, 253, 0.6);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 2px 4px rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff, #38bdf8 60%, #fb7185);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .chip {
-      height: 36px; padding: 0 12px; border-radius: 12px;
-      border: 1px solid var(--line); background: rgba(11, 22, 54, 0.8);
-      color: var(--text); font-weight: 700; font-size: 0.8rem; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(11, 22, 54, 0.85);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .chip-qr {
-      border-color: rgba(186, 230, 253, 0.42);
-      background: linear-gradient(135deg, #2563eb, #0284c7 62%, #e11d48 160%);
-      color: #fff; box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+    .chip:active { transform: scale(0.95); }
+    .chip-accent {
+      background: linear-gradient(135deg, #2563eb, #0284c7 60%, #e11d48 160%);
+      border-color: rgba(186, 230, 253, 0.45);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
     }
 
-    /* Layout */
-    .wrap { position: relative; z-index: 2; max-width: 1060px; margin: 0 auto; padding: 14px 16px 80px; display: grid; gap: 16px; }
-
-    .hero {
-      display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 14px; align-items: stretch;
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 84px;
+      display: grid;
+      gap: 16px;
     }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
 
     .surface {
-      position: relative; overflow: hidden;
-      background: linear-gradient(168deg, rgba(14, 29, 76, 0.72), rgba(5, 11, 29, 0.88));
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--line); border-radius: 24px; padding: 18px;
-      box-shadow: 0 24px 60px rgba(1, 4, 16, 0.78), inset 0 1px 0 rgba(224, 242, 254, 0.22);
-    }
-    .surface::before {
-      content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(125,211,252,0.85), rgba(244,63,94,0.5), transparent);
-    }
-
-    .hero-title { margin: 6px 0 6px; font-size: clamp(1.5rem, 4.2vw, 2.15rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1.12; }
-    .hero-desc { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
-    .tag {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 800; color: #e0f2fe;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(125, 211, 252, 0.34);
+      background: linear-gradient(165deg, rgba(13, 27, 68, 0.78), rgba(4, 9, 24, 0.92));
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(186, 230, 253, 0.18);
     }
 
-    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .metric {
-      background: rgba(5, 11, 28, 0.72); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
-      display: grid; gap: 4px;
-    }
-    .metric-l { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .metric-v { font-size: 1.32rem; font-weight: 950; }
+    .stack { display: grid; gap: 13px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 
-    /* Nav tabs */
-    .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 740px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .stat {
+      background: linear-gradient(160deg, rgba(9, 20, 50, 0.85), rgba(4, 9, 24, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .stat-label { font-size: 0.68rem; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; }
+    .stat-val { font-size: 1.28rem; font-weight: 900; margin-top: 4px; }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .seg {
-      display: inline-flex; padding: 4px; border-radius: 14px;
-      background: rgba(6, 13, 34, 0.85); border: 1px solid var(--line); gap: 4px;
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 15px;
+      background: rgba(5, 11, 28, 0.9);
+      border: 1px solid var(--line);
+      gap: 4px;
+      flex-wrap: wrap;
     }
-    .seg button {
-      border: none; border-radius: 11px; padding: 8px 15px; font-weight: 800; font-size: 0.84rem;
-      color: var(--muted); background: transparent; cursor: pointer;
-    }
-    .seg button.active { color: #fff; background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(37,99,235,0.75)); }
 
-    /* Key packs */
-    .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 740px) { .packs { grid-template-columns: 1fr; } }
+    .seg button {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .seg button.active {
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    }
 
     .pack {
-      position: relative; text-align: left; cursor: pointer;
-      border-radius: 20px; padding: 16px; display: grid; gap: 6px;
-      background: rgba(5, 11, 28, 0.78); border: 1.5px solid var(--line);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      gap: 6px;
+      cursor: pointer;
+      background: rgba(4, 9, 24, 0.86);
+      border: 1.5px solid rgba(56, 189, 248, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .pack:hover { transform: translateY(-2px); border-color: var(--line-hi); }
+    .pack:hover { transform: translateY(-2px); }
     .pack.active {
       border-color: var(--cyan);
-      background: linear-gradient(160deg, rgba(56,189,248,0.22), rgba(29,78,216,0.42) 60%, rgba(244,63,94,0.16));
-      box-shadow: 0 14px 32px rgba(2,132,199,0.28);
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.2), rgba(29, 78, 216, 0.38) 60%, rgba(244, 63, 94, 0.14));
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255,255,255,0.22);
     }
-    .pack-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .pack-name { font-weight: 900; font-size: 1rem; }
-    .badge { font-size: 0.66rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,0.18); color: #e0f2fe; }
-    .badge.hot { background: rgba(244,63,94,0.24); color: #ffe4e6; }
-    .badge.vip { background: rgba(251,191,36,0.22); color: #fef3c7; }
-    .pack-price { font-size: 1.38rem; font-weight: 950; color: var(--cyan); }
-    .pack-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); }
-    .pack-stock.empty { color: var(--rose); }
-
-    .checkout { display: grid; grid-template-columns: 180px 1fr auto; gap: 10px; align-items: center; }
-    @media (max-width: 720px) { .checkout { grid-template-columns: 1fr; } }
+    .pack-badge {
+      justify-self: start;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .pack-price { font-size: 1.45rem; font-weight: 950; color: var(--cyan); }
+    .pack-stock { font-size: 0.78rem; color: var(--muted); }
 
     .input, textarea, select {
-      width: 100%; background: rgba(3, 7, 19, 0.88); border: 1px solid var(--line);
-      border-radius: 14px; color: var(--text); padding: 11px 13px; font-size: 0.94rem; outline: none;
+      width: 100%;
+      background: rgba(2, 6, 18, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      outline: none;
     }
-    .input:focus, textarea:focus, select:focus { border-color: var(--cyan); }
+    .input:focus, textarea:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
 
-    .summary {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 11px 14px; border-radius: 14px;
-      background: rgba(5, 11, 28, 0.72); border: 1px solid var(--line);
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(4, 10, 26, 0.84);
+      gap: 10px;
     }
 
     .btn {
-      border: none; border-radius: 14px; padding: 12px 18px; font-weight: 900; font-size: 0.92rem;
-      color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 10px; }
-    .btn-buy {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #38bdf8, #2563eb 58%, #e11d48 155%);
-      box-shadow: 0 12px 30px -6px rgba(56,189,248,0.55);
-      white-space: nowrap;
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 8px 12px; font-size: 0.78rem; border-radius: 10px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #2563eb 55%, #e11d48 155%);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.42);
     }
-    .btn-buy::after {
-      content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
-      transform: skewX(-22deg); animation: sheen 3.8s ease-in-out infinite;
+    .btn-ghost {
+      background: rgba(11, 22, 54, 0.88);
+      border: 1px solid var(--line);
     }
-    @keyframes sheen { 0%, 70% { left: -120%; } 100% { left: 180%; } }
-    .btn-ghost { background: rgba(12, 24, 58, 0.85); border: 1px solid var(--line); color: #e2e8f0; }
-    .btn-amber { background: linear-gradient(135deg, #fbbf24, #d97706); color: #111827; }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #111827;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+    }
 
-    .stack { display: grid; gap: 12px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 720px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
-
-    .key-list { display: grid; gap: 8px; }
-    .key-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: rgba(3, 7, 19, 0.92); border: 1px solid rgba(56,189,248,0.34); border-radius: 12px;
-      padding: 9px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem;
-    }
-    .key-row span { overflow-x: auto; white-space: nowrap; color: #e0f2fe; }
     .keys-box {
-      background: rgba(3, 7, 19, 0.92); border: 1px solid var(--line); border-radius: 14px;
-      padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; white-space: pre-wrap;
+      background: rgba(2, 6, 16, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 280px;
+      overflow: auto;
     }
-    .lb-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 10px 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); margin-top: 8px;
+
+    .row-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: rgba(4, 10, 28, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      margin-top: 8px;
+      word-break: break-all;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td { padding: 9px 7px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 9px 7px; border-bottom: 1px solid rgba(56, 189, 248, 0.16); text-align: left; white-space: nowrap; }
+    th { color: var(--muted); font-weight: 700; }
 
     .modal {
-      position: fixed; inset: 0; background: rgba(2, 4, 12, 0.82); backdrop-filter: blur(8px);
-      display: none; place-items: center; padding: 16px; z-index: 80;
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 3, 10, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 80;
     }
-    .modal-box { width: 100%; max-width: 420px; }
+
     .toast {
-      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
-      background: linear-gradient(135deg, rgba(13,27,74,0.97), rgba(45,10,32,0.96));
-      border: 1px solid var(--cyan); color: #fff; padding: 10px 16px; border-radius: 13px;
-      font-weight: 800; font-size: 0.86rem; display: none; z-index: 99;
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: rgba(10, 24, 62, 0.96);
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: none;
+      z-index: 99;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .pill-discount {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid var(--line-red);
+      padding: 3px 9px;
+      border-radius: 99px;
     }
   </style>
 </head>
 <body>
   <canvas id="galaxy"></canvas>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
 
-  <header class="top">
-    <div class="top-in">
-      <div class="brand">
-        <div class="avatar" id="avatarBtn" onclick="openAuthModal()">Vỹ</div>
-        <div style="min-width:0;">
-          <div class="brand-name">PHAN CHÍ VỸ · KEY NGON</div>
-          <div class="brand-sub" id="subLine">uy tín· dz</div>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand" onclick="openAuth()">
+        <div class="avatar-3d" id="avatarBtn">PV</div>
+        <div style="min-width:0">
+          <div class="brand-title">PHAN CHÍ VỸ</div>
+          <div class="brand-sub">Key Vault · VHN 1k · Plus 1k1 · Pro 1k3</div>
         </div>
       </div>
-      <div class="actions">
-        <button class="chip" onclick="enableGyro()">lọ</button>
-        <button class="chip chip-qr" onclick="openQrModal()">Nạp QR</button>
-        <button class="chip" id="btnAdmin" style="display:none;" onclick="switchView('admin')">Admin</button>
-        <button class="chip" id="btnLogout" style="display:none;" onclick="logout()">Thoát</button>
+      <div class="top-actions">
+        <button class="chip chip-accent" onclick="openQr()">Nạp tiền</button>
+        <button class="chip" id="btnAdmin" style="display:none" onclick="switchView('admin')">Admin</button>
+        <button class="chip" id="btnLogout" style="display:none" onclick="logout()">Thoát</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <div id="shopView" class="stack">
-      <section class="hero">
-        <div class="surface stack" style="align-content:center;">
-          <div><span class="tag">✦ AUTO KEY SYSTEM</span></div>
-          <h1 class="hero-title" id="heroTitle">Xin chào, Phan Chí Vỹ</h1>
-          <p class="hero-desc">Kho key đồng bộ thời gian thực, chống trùng lặp theo <code>requestId</code>, tích hợp đua Top Tuần &amp; Tháng.</p>
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-label">SỐ DƯ</div>
+          <div class="stat-val" id="balVal" style="color:var(--cyan)">0 đ</div>
         </div>
-        <div class="surface metrics">
-          <div class="metric"><div class="metric-l">Số dư</div><div id="balVal" class="metric-v" style="color:var(--cyan);">0 đ</div></div>
-          <div class="metric"><div class="metric-l">Đã nạp</div><div id="depVal" class="metric-v" style="color:var(--mint);">0 đ</div></div>
-          <div class="metric"><div class="metric-l">Đã mua</div><div id="spentVal" class="metric-v">0 đ</div></div>
-          <div class="metric"><div class="metric-l">Key đã mua</div><div id="keysBoughtVal" class="metric-v" style="color:var(--gold);">0</div></div>
+        <div class="stat">
+          <div class="stat-label">ĐÃ NẠP</div>
+          <div class="stat-val" id="depVal" style="color:var(--mint)">0 đ</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">ĐÃ CHI</div>
+          <div class="stat-val" id="spentVal">0 đ</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">KEY ĐÃ MUA</div>
+          <div class="stat-val" id="keysBoughtVal" style="color:var(--gold)">0</div>
         </div>
       </section>
 
       <div class="nav-bar">
         <div class="seg">
-          <button id="tabBuy" class="active" onclick="setSection('buy')">Mua Key</button>
-          <button id="tabKeys" onclick="setSection('keys')">Kho Key</button>
-          <button id="tabTop" onclick="setSection('top')">Đua Top</button>
-          <button id="tabHist" onclick="setSection('history')">Biến động</button>
+          <button id="tBuy" class="active" onclick="setSec('buy')">Mua Key</button>
+          <button id="tKeys" onclick="setSec('keys')">Kho Key</button>
+          <button id="tTop" onclick="setSec('top')">Top Thi Đua</button>
         </div>
-        <span style="font-size:0.8rem; color:var(--muted);" id="meBadge">Chưa đăng nhập</span>
+        <button class="chip" id="meBadge" onclick="openAuth()">Đăng nhập</button>
       </div>
 
       <section class="surface stack" id="secBuy">
-        <div class="packs">
-          <div class="pack active" data-type="guest" onclick="selectType('guest', this)">
-            <div class="pack-head"><span class="pack-name">Key khách</span><span class="badge">FAST</span></div>
-            <div id="priceGuest" class="pack-price">750 đ</div>
-            <div class="pack-meta"><span style="text-decoration:line-through;">1.500 đ</span><span class="pack-stock" id="stockGuestWrap">Còn <b id="stockGuest">0</b></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:1.02rem">Chọn gói key</strong>
+          <span class="pill-discount">Mua trên 10 key tự giảm 5%=>11 nhé</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="pack active" data-type="vhn" onclick="selType('vhn',this)">
+            <span class="pack-badge">Gói 1H</span>
+            <strong>Key VHN/NHATXU.NET 1h</strong>
+            <div class="pack-price" id="pVhn">1.000 đ</div>
+            <div class="pack-stock" id="sVhn">Còn 0 key</div>
           </div>
-          <div class="pack" data-type="ctv" onclick="selectType('ctv', this)">
-            <div class="pack-head"><span class="pack-name">Key CTV</span><span class="badge hot">CTV</span></div>
-            <div id="priceCtv" class="pack-price" style="color:var(--gold);">500 đ</div>
-            <div class="pack-meta"><span style="text-decoration:line-through;">1.000 đ</span><span class="pack-stock" id="stockCtvWrap">Còn <b id="stockCtv">0</b></span></div>
+          <div class="pack" data-type="plus" onclick="selType('plus',this)">
+            <span class="pack-badge" style="color:#fde68a;border-color:rgba(251,191,36,0.4);background:rgba(251,191,36,0.14)">Dịch vụ</span>
+            <strong>Key Dịch vụ Plus</strong>
+            <div class="pack-price" id="pPlus" style="color:var(--gold)">1.100 đ</div>
+            <div class="pack-stock" id="sPlus">Còn 0 key</div>
           </div>
-          <div class="pack" data-type="day1" onclick="selectType('day1', this)">
-            <div class="pack-head"><span class="pack-name">1 ngày</span><span class="badge vip">24H</span></div>
-            <div id="priceDay1" class="pack-price" style="color:var(--mint);">10.000 đ</div>
-            <div class="pack-meta"><span style="text-decoration:line-through;">50.000 đ</span><span class="pack-stock" id="stockDay1Wrap">Còn <b id="stockDay1">0</b></span></div>
+          <div class="pack" data-type="pro" onclick="selType('pro',this)">
+            <span class="pack-badge" style="color:#fecdd3;border-color:var(--line-red);background:rgba(244,63,94,0.15)">VIP Pro</span>
+            <strong>Key Dịch vụ Pro</strong>
+            <div class="pack-price" id="pPro" style="color:var(--red)">1.300 đ</div>
+            <div class="pack-stock" id="sPro">Còn 0 key</div>
           </div>
         </div>
 
-        <div class="checkout">
-          <input id="qtyInput" class="input" type="number" min="1" max="500" value="1" oninput="renderQty()" placeholder="Số lượng" />
-          <div class="summary">
-            <span id="detailLine" style="font-size:0.85rem; color:var(--muted);">1 key (Key khách) x 750 đ</span>
-            <strong id="payTotal" style="color:var(--cyan); font-size:1.12rem;">750 đ</strong>
+        <div class="grid-2" style="align-items:center">
+          <input id="qtyInput" class="input" type="number" min="1" max="500" value="1" oninput="renderQty()" placeholder="Số lượng key" />
+          <div class="summary-bar">
+            <span id="detailLine" style="font-size:0.84rem;color:var(--muted)">1 key x 1.000 đ</span>
+            <strong id="payTotal" style="color:var(--cyan);font-size:1.05rem">1.000 đ</strong>
           </div>
-          <button id="btnBuy" class="btn btn-buy" onclick="buyKeys()">Giao Key Ngay</button>
         </div>
 
-        <div id="boughtWrap" class="stack" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="color:var(--cyan); font-size:0.88rem;">Key mới giao (đã lọc trùng)</strong>
-            <button class="btn btn-ghost btn-sm" onclick="copyAllKeys('bought')">Copy tất cả</button>
+        <button id="btnBuy" class="btn btn-primary" onclick="buyKeys()">Giao Key Ngay</button>
+
+        <div id="boughtWrap" class="stack" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="color:var(--cyan)">Key vừa giao</strong>
+            <button class="btn btn-ghost btn-sm" onclick="copyList(lastBought)">Copy tất cả</button>
           </div>
-          <div id="boughtList" class="key-list"></div>
+          <div id="boughtList"></div>
         </div>
       </section>
 
-      <section class="surface stack" id="secKeys" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>Kho Key Của Tôi (đã khử trùng)</strong>
-          <button class="btn btn-buy btn-sm" onclick="copyAllKeys('mine')">Copy tất cả</button>
+      <section class="surface stack" id="secKeys" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong>Kho Key Của Tôi</strong>
+          <button class="btn btn-primary btn-sm" onclick="copyList(myKeys)">Copy tất cả</button>
         </div>
-        <div id="myKeysBox" class="keys-box">Chưa có key.</div>
+        <div id="myKeysBox" class="keys-box">Chưa có key nào.</div>
       </section>
 
-      <section class="surface stack" id="secTop" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong>Bảng Xếp Hạng Đua Top</strong>
-          <div style="display:flex; gap:8px;">
-            <button id="btnBoardWeek" class="btn btn-buy btn-sm" onclick="switchBoard('weekly')">Top Tuần (+500đ)</button>
-            <button id="btnBoardMonth" class="btn btn-amber btn-sm" onclick="switchBoard('monthly')">Top Tháng (1 Web Key)</button>
+      <section class="surface stack" id="secTop" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong>Bảng Xếp Hạng Thi Đua</strong>
+            <div style="font-size:0.76rem;color:var(--muted)">Chỉ xếp hạng, Top1 nạp trên 15k có thưởng hehe</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary btn-sm" onclick="switchBoard('weekly')">Top Tuần</button>
+            <button class="btn btn-gold btn-sm" onclick="switchBoard('monthly')">Top Tháng</button>
           </div>
         </div>
-        <div id="boardRewardTitle" style="font-size:0.86rem; color:var(--gold); font-weight:800;">Top 1 Tuần thưởng: +500đ số dư</div>
-        <div id="lbTimer" style="font-size:0.8rem; color:var(--muted);">Reset sau: --:--:--</div>
         <div id="lbRows">Đang tải...</div>
-        <div id="prevTop" style="font-size:0.8rem; color:var(--muted);"></div>
-      </section>
-
-      <section class="surface stack" id="secHistory" style="display:none;">
-        <strong>Lịch Sử Biến Động Số Dư🤑</strong>
-        <div style="overflow:auto;">
-          <table>
-            <thead><tr><th>Thời gian</th><th>Biến động</th><th>Ghi chú</th></tr></thead>
-            <tbody id="myHistoryBody"><tr><td colspan="3" style="color:var(--muted);">Đăng nhập để xem.</td></tr></tbody>
-          </table>
-        </div>
+        <div id="prevTop" style="font-size:0.8rem;color:var(--muted)"></div>
       </section>
     </div>
 
-    <div id="adminView" class="surface stack" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <strong>Quản Trị · Phan Chí Vỹ</strong>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-amber btn-sm" onclick="adminWeeklyReset()">Reset Tuần</button>
-          <button class="btn btn-buy btn-sm" onclick="adminMonthlyReset()">Chốt Tháng</button>
+    <div id="adminView" class="surface stack" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong style="font-size:1.05rem">Quản Trị · Phan Chí Vỹ</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-gold btn-sm" onclick="adminReset('weekly')">Reset Tuần</button>
+          <button class="btn btn-primary btn-sm" onclick="adminReset('monthly')">Reset Tháng</button>
           <button class="btn btn-ghost btn-sm" onclick="switchView('shop')">← Về shop</button>
         </div>
       </div>
-      <div class="metrics" style="grid-template-columns:repeat(4,minmax(0,1fr));">
-        <div class="metric"><div class="metric-l">Thành viên</div><div id="admUsersCnt" class="metric-v">0</div></div>
-        <div class="metric"><div class="metric-l">Doanh thu</div><div id="admRevenue" class="metric-v" style="color:var(--gold);">0 đ</div></div>
-        <div class="metric"><div class="metric-l">Key bán</div><div id="admSold" class="metric-v" style="color:var(--cyan);">0</div></div>
-        <div class="metric"><div class="metric-l">Tổng nạp</div><div id="admDeposited" class="metric-v" style="color:var(--mint);">0 đ</div></div>
-      </div>
+
       <div class="grid-3">
-        <input id="admTargetUser" class="input" placeholder="Tài khoản" />
-        <input id="admAmount" class="input" type="number" placeholder="Số tiền (+/-)" />
+        <input id="admUser" class="input" placeholder="Tên tài khoản" />
+        <input id="admAmt" class="input" type="number" placeholder="Số tiền" />
         <input id="admNote" class="input" placeholder="Ghi chú" />
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-buy btn-sm" onclick="adminBalance(1)">+ Cộng</button>
-        <button class="btn btn-ghost btn-sm" onclick="adminBalance(-1)">- Trừ</button>
-        <input id="admSearch" class="input" style="max-width:240px;" placeholder="Tìm tài khoản..." oninput="renderAdminMembers()" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="adminBal(1)">+ Cộng tiền</button>
+        <button class="btn btn-danger btn-sm" onclick="adminBal(-1)">- Trừ tiền</button>
       </div>
-      <div style="overflow:auto;">
+
+      <div class="table-wrap">
         <table>
-          <thead><tr><th>Tài khoản</th><th>Quyền</th><th>Số dư</th><th>Đã nạp</th><th>Đã mua</th><th>Thao tác</th></tr></thead>
-          <tbody id="admMembersBody"></tbody>
+          <thead>
+            <tr><th>Tài khoản</th><th>Số dư</th><th>Đã nạp</th><th>Đã chi</th><th>Trạng thái</th></tr>
+          </thead>
+          <tbody id="admMembers"></tbody>
         </table>
       </div>
-      <div id="admUserKeysBox" class="keys-box" style="display:none;"></div>
-      <select id="admStockType" class="input" onchange="adminLoadKeys()">
-        <option value="guest">Kho Key khách (guest)</option>
-        <option value="ctv">Kho Key CTV (ctv)</option>
-        <option value="day1">Kho 1 ngày (day1)</option>
+
+      <select id="admType" class="input" onchange="adminLoadKeys()">
+        <option value="vhn">Kho Key VHN 1h (vhn)</option>
+        <option value="plus">Kho Key Dịch vụ Plus (plus)</option>
+        <option value="pro">Kho Key Dịch vụ Pro (pro)</option>
       </select>
-      <textarea id="admKeysText" class="input" rows="4" placeholder="Mỗi dòng 1 key (tự loại trùng)"></textarea>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-buy btn-sm" onclick="adminAddKeys()">Thêm Key</button>
-        <button class="btn btn-ghost btn-sm" onclick="adminLoadKeys()">Tải kho</button>
-        <button class="btn btn-ghost btn-sm" onclick="adminClearKeys()">Xóa kho</button>
+      <textarea id="admKeysIn" class="input" rows="4" placeholder="Dán key vào đây (mỗi dòng 1 key)"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="adminAddKeys()">Thêm Key</button>
+        <button class="btn btn-ghost btn-sm" onclick="adminLoadKeys()">Tải lại kho</button>
+        <button class="btn btn-danger btn-sm" onclick="adminClearKeys()">Xóa toàn bộ kho</button>
       </div>
-      <div id="admKeysPreview" class="keys-box">Đang tải...</div>
+      <div id="admKeysBox" class="keys-box">Đang tải...</div>
     </div>
   </main>
 
-  <div id="authModal" class="modal" onclick="if(event.target===this)closeAuthModal()">
-    <div class="modal-box surface stack">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>Đăng nhập / Đăng ký</strong>
-        <button class="btn btn-ghost btn-sm" onclick="closeAuthModal()">✕</button>
-      </div>
-      <input id="authUser" class="input" placeholder="Tên tài khoản" autocomplete="username" />
-      <input id="authPass" class="input" type="password" placeholder="Mật khẩu (>= 6 ký tự)" autocomplete="current-password" />
+  <div id="authModal" class="modal" onclick="if(event.target===this)closeAuth()">
+    <div class="surface stack" style="width:100%;max-width:400px">
+      <strong style="font-size:1.05rem">Đăng nhập / Đăng ký</strong>
+      <input id="uIn" class="input" placeholder="Tên tài khoản" autocomplete="username" />
+      <input id="pIn" class="input" type="password" placeholder="Mật khẩu (>= 6 ký tự)" autocomplete="current-password" />
       <div class="grid-2">
-        <button class="btn btn-buy" onclick="login()">Đăng nhập</button>
-        <button class="btn btn-ghost" onclick="registerUser()">Đăng ký</button>
+        <button class="btn btn-primary" onclick="auth('login')">Đăng nhập</button>
+        <button class="btn btn-ghost" onclick="auth('register')">Đăng ký</button>
       </div>
     </div>
   </div>
 
-  <div id="qrModal" class="modal" onclick="if(event.target===this)closeQrModal()">
-    <div class="modal-box surface stack">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>Nạp số dư · Phan Chí Vỹ</strong>
-        <button class="btn btn-ghost btn-sm" onclick="closeQrModal()">✕</button>
+  <div id="qrModal" class="modal" onclick="if(event.target===this)closeQr()">
+    <div class="surface stack" style="width:100%;max-width:400px">
+      <strong style="font-size:1.05rem">Nạp số dư · Phan Chí Vỹ</strong>
+      <div style="font-size:0.86rem;color:var(--muted);line-height:1.5">
+        Copy tên tài khoản của bạn rồi gửi cho Admin để được cộng số dư trực tiếp.0974165214-zalo-@phanchivyxinchao-tiktok
       </div>
-      <div style="font-size:0.88rem; color:var(--muted);">Gửi tên tài khoản cho Admin để cộng số dư nhanh.</div>
-      <button class="btn btn-buy" onclick="copyMyUsername()">Copy tên tài khoản</button>
+      <button class="btn btn-primary" onclick="copyUser()">Copy tên tài khoản</button>
+      <button class="btn btn-ghost" onclick="closeQr()">Đóng</button>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    const API_BASE = "https://solitary-glade-9b1bbankeyjcxbn.phanchivy260k.workers.dev";
-    const TOKEN_KEY = "chivy_bankey_v1_token";
-    const ADMIN_KEY = "chivy_bankey_v1_adminAuth";
-    const TYPE_LABELS = { guest: "Key khách", ctv: "Key CTV", day1: "1 ngày" };
+    const API_BASE = "https://holy-haze-2d82.phanchivy260k.workers.dev";
+    const TK = "chivy_kv_tk";
+    const AK = "chivy_kv_adm";
+    const LABELS = { vhn: "Key VHN 1h", plus: "Key Dịch vụ Plus", pro: "Key Dịch vụ Pro" };
 
-    function safeGet(k) { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } }
-    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
-    function safeDel(k) { try { localStorage.removeItem(k); } catch (_) {} }
+    const sGet = (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } };
+    const sSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+    const sDel = (k) => { try { localStorage.removeItem(k); } catch (_) {} };
 
-    let token = safeGet(TOKEN_KEY);
+    let token = sGet(TK);
     let adminAuth = null;
-    try { adminAuth = JSON.parse(safeGet(ADMIN_KEY) || "null"); } catch (_) { adminAuth = null; }
+    try { adminAuth = JSON.parse(sGet(AK) || "null"); } catch (_) {}
 
-    let me = null, selectedType = "guest", boardMode = "weekly", isBuying = false;
-    let prices = { guest: 750, ctv: 500, day1: 10000 };
-    let stocks = { guest: 0, ctv: 0, day1: 0 };
-    let lbData = { weekly: null, monthly: null };
-    let admUsers = [], lastBoughtKeys = [], myHistoryKeys = [];
+    let me = null;
+    let sel = "vhn";
+    let board = "weekly";
+    let prices = { vhn: 1000, plus: 1100, pro: 1300 };
+    let stocks = { vhn: 0, plus: 0, pro: 0 };
+    let lb = { weekly: null, monthly: null };
+    let lastBought = [];
+    let myKeys = [];
+    let buying = false;
 
-    const fmt = (n) => `${Math.round(Number(n || 0)).toLocaleString("vi-VN")} đ`;
-    const dedupeKeys = (arr) => [...new Set((arr || []).map((k) => String(k || "").trim()).filter(Boolean))];
+    const fmt = (n) => Math.round(Number(n || 0)).toLocaleString("vi-VN") + " đ";
+    const dedupe = (a) => [...new Set((a || []).map((x) => String(x || "").trim()).filter(Boolean))];
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
     function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg; el.style.display = "block";
-      clearTimeout(window._t); window._t = setTimeout(() => (el.style.display = "none"), 2600);
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
-    const canBuyCtv = () => !!(me && (me.is_ctv || me.role === "admin"));
-    const openAuthModal = () => (document.getElementById("authModal").style.display = "grid");
-    const closeAuthModal = () => (document.getElementById("authModal").style.display = "none");
-    const openQrModal = () => (document.getElementById("qrModal").style.display = "grid");
-    const closeQrModal = () => (document.getElementById("qrModal").style.display = "none");
 
-    function copyMyUsername() {
-      const u = me?.username || document.getElementById("authUser").value.trim();
-      if (!u) return toast("Chưa có tên tài khoản");
-      navigator.clipboard?.writeText(u); toast(`Đã copy: ${u}`);
+    const openAuth = () => { document.getElementById("authModal").style.display = "grid"; };
+    const closeAuth = () => { document.getElementById("authModal").style.display = "none"; };
+    const openQr = () => { document.getElementById("qrModal").style.display = "grid"; };
+    const closeQr = () => { document.getElementById("qrModal").style.display = "none"; };
+
+    function copyText(txt, okMsg) {
+      navigator.clipboard?.writeText(txt).then(() => toast(okMsg || "Đã copy")).catch(() => toast("Không thể copy tự động"));
     }
-    function copyAllKeys(mode) {
-      const list = dedupeKeys(mode === "bought" ? lastBoughtKeys : myHistoryKeys);
-      if (!list.length) return toast("Chưa có key");
-      navigator.clipboard?.writeText(list.join("\n")); toast(`Đã copy ${list.length} key`);
+
+    function copyUser() {
+      const u = me?.username || document.getElementById("uIn").value.trim();
+      if (!u) return toast("Bạn chưa đăng nhập");
+      copyText(u, "Đã copy tài khoản: " + u);
     }
-    function renderBoughtKeys() {
-      const wrap = document.getElementById("boughtWrap");
-      if (!lastBoughtKeys.length) { wrap.style.display = "none"; return; }
-      wrap.style.display = "grid";
-      document.getElementById("boughtList").innerHTML = lastBoughtKeys.map((k) =>
-        `<div class="key-row"><span>${k}</span><button class="btn btn-ghost btn-sm" onclick="navigator.clipboard?.writeText('${k.replace(/'/g,"\\'")}');toast('Đã copy key')">Copy</button></div>`
-      ).join("");
+
+    function copyList(arr) {
+      const u = dedupe(arr);
+      if (!u.length) return toast("Chưa có key để copy");
+      copyText(u.join("\n"), "Đã copy " + u.length + " key");
     }
-    function setSection(name) {
-      const map = { buy: "secBuy", keys: "secKeys", top: "secTop", history: "secHistory" };
-      Object.values(map).forEach((id) => (document.getElementById(id).style.display = "none"));
-      document.getElementById(map[name]).style.display = "grid";
-      ["tabBuy", "tabKeys", "tabTop", "tabHist"].forEach((id, i) =>
-        document.getElementById(id).classList.toggle("active", ["buy", "keys", "top", "history"][i] === name)
-      );
-      if (name === "keys") loadMe();
-      if (name === "top") loadLeaderboard();
-      if (name === "history") loadBalanceHistory();
+
+    function setSec(s) {
+      ["buy", "keys", "top"].forEach((x) => {
+        const cap = x[0].toUpperCase() + x.slice(1);
+        document.getElementById("sec" + cap).style.display = x === s ? "grid" : "none";
+        document.getElementById("t" + cap).classList.toggle("active", x === s);
+      });
+      if (s === "keys") loadMe();
+      if (s === "top") loadLb();
     }
-    function switchView(view) {
-      const isAdmin = view === "admin" && me?.role === "admin" && adminAuth;
-      document.getElementById("shopView").style.display = isAdmin ? "none" : "grid";
-      document.getElementById("adminView").style.display = isAdmin ? "grid" : "none";
-      if (isAdmin) refreshAdmin();
+
+    function switchView(v) {
+      const ok = v === "admin" && me?.role === "admin" && adminAuth;
+      document.getElementById("shopView").style.display = ok ? "none" : "grid";
+      document.getElementById("adminView").style.display = ok ? "grid" : "none";
+      if (ok) refreshAdmin();
     }
-    function selectType(type, el) {
-      selectedType = type;
+
+    function selType(t, el) {
+      sel = t;
       document.querySelectorAll(".pack").forEach((p) => p.classList.remove("active"));
       if (el) el.classList.add("active");
       renderQty();
     }
+
     function renderQty() {
-      const n = Math.max(1, Math.min(500, Math.floor(Number(document.getElementById("qtyInput").value) || 1)));
-      const unit = Number(prices[selectedType] || 750);
-      document.getElementById("detailLine").textContent = `${n} key (${TYPE_LABELS[selectedType]}) x ${fmt(unit)}`;
-      document.getElementById("payTotal").textContent = fmt(n * unit);
-      document.getElementById("btnBuy").disabled = isBuying || (selectedType === "ctv" && !canBuyCtv());
+      const q = Math.max(1, Math.min(500, Math.floor(Number(document.getElementById("qtyInput").value) || 1)));
+      const unit = Number(prices[sel] || 1000);
+      const disc = q > 10;
+      const tot = disc ? Math.round(q * unit * 0.95) : q * unit;
+      document.getElementById("detailLine").textContent = q + " key (" + LABELS[sel] + ") × " + fmt(unit) + (disc ? " · giảm 5%" : "");
+      document.getElementById("payTotal").textContent = fmt(tot);
+      document.getElementById("btnBuy").disabled = buying;
     }
+
     function renderMe() {
-      const isAdmin = me?.role === "admin" && adminAuth;
-      document.getElementById("btnAdmin").style.display = isAdmin ? "inline-flex" : "none";
+      const isAdm = me?.role === "admin" && adminAuth;
+      document.getElementById("btnAdmin").style.display = isAdm ? "inline-flex" : "none";
       document.getElementById("btnLogout").style.display = me ? "inline-flex" : "none";
+
       if (!me) {
-        document.getElementById("avatarBtn").textContent = "Vỹ";
-        document.getElementById("heroTitle").textContent = "Xin chào, Phan Chí Vỹ";
-        document.getElementById("meBadge").textContent = "Chưa đăng nhập";
-        document.getElementById("balVal").textContent = "0 đ"; document.getElementById("depVal").textContent = "0 đ";
-        document.getElementById("spentVal").textContent = "0 đ"; document.getElementById("keysBoughtVal").textContent = "0";
-        document.getElementById("myKeysBox").textContent = "Chưa có key."; renderQty(); return;
+        document.getElementById("avatarBtn").textContent = "PV";
+        document.getElementById("meBadge").textContent = "Đăng nhập";
+        document.getElementById("balVal").textContent = "0 đ";
+        document.getElementById("depVal").textContent = "0 đ";
+        document.getElementById("spentVal").textContent = "0 đ";
+        document.getElementById("keysBoughtVal").textContent = "0";
+        document.getElementById("myKeysBox").textContent = "Vui lòng đăng nhập để xem kho key.";
+        return renderQty();
       }
+
       document.getElementById("avatarBtn").textContent = me.username.slice(0, 2).toUpperCase();
-      document.getElementById("heroTitle").textContent = `Xin chào, ${me.username}`;
-      document.getElementById("meBadge").textContent = `@${me.username}${me.is_ctv ? " · CTV" : ""}${me.role === "admin" ? " · Admin" : ""}`;
-      document.getElementById("balVal").textContent = fmt(me.balance); document.getElementById("depVal").textContent = fmt(me.total_deposited);
-      document.getElementById("spentVal").textContent = fmt(me.total_spent); document.getElementById("keysBoughtVal").textContent = me.keys_bought || 0;
-      myHistoryKeys = dedupeKeys((me.key_history || []).flatMap((h) => h.keys || []));
-      document.getElementById("myKeysBox").textContent = myHistoryKeys.length ? myHistoryKeys.join("\n") : "Chưa có key.";
+      document.getElementById("meBadge").textContent = "@" + me.username + (me.role === "admin" ? " · Admin" : "");
+      document.getElementById("balVal").textContent = fmt(me.balance);
+      document.getElementById("depVal").textContent = fmt(me.total_deposited);
+      document.getElementById("spentVal").textContent = fmt(me.total_spent);
+      document.getElementById("keysBoughtVal").textContent = me.keys_bought || 0;
+      myKeys = dedupe((me.key_history || []).flatMap((h) => h.keys || []));
+      document.getElementById("myKeysBox").textContent = myKeys.length ? myKeys.join("\n") : "Chưa có key nào.";
       renderQty();
     }
 
     async function api(path, opts = {}) {
       const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
-      if (token) headers.Authorization = `Bearer ${token}`;
-      if (adminAuth) { headers["X-Admin-User"] = adminAuth.username; headers["X-Admin-Pass"] = adminAuth.password; }
-      const res = await fetch(`${API_BASE}${path}`, { ...opts, headers });
+      if (token) headers.Authorization = "Bearer " + token;
+      if (adminAuth) {
+        headers["X-Admin-User"] = adminAuth.username;
+        headers["X-Admin-Pass"] = adminAuth.password;
+      }
+      const res = await fetch(API_BASE + path, { ...opts, headers });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      if (!res.ok) throw new Error(data.error || "Lỗi HTTP " + res.status);
       return data;
     }
-    function applyStockData(d) {
+
+    function applyStock(d) {
       if (d.prices) prices = { ...prices, ...d.prices };
       if (d.stocks) stocks = { ...stocks, ...d.stocks };
-      document.getElementById("priceGuest").textContent = fmt(prices.guest);
-      document.getElementById("priceCtv").textContent = fmt(prices.ctv);
-      document.getElementById("priceDay1").textContent = fmt(prices.day1);
-      setStock("stockGuestWrap", "stockGuest", stocks.guest);
-      setStock("stockCtvWrap", "stockCtv", stocks.ctv);
-      setStock("stockDay1Wrap", "stockDay1", stocks.day1);
+      document.getElementById("pVhn").textContent = fmt(prices.vhn);
+      document.getElementById("pPlus").textContent = fmt(prices.plus);
+      document.getElementById("pPro").textContent = fmt(prices.pro);
+      document.getElementById("sVhn").textContent = "Còn " + stocks.vhn + " key";
+      document.getElementById("sPlus").textContent = "Còn " + stocks.plus + " key";
+      document.getElementById("sPro").textContent = "Còn " + stocks.pro + " key";
       renderQty();
     }
-    function setStock(wrapId, spanId, val) {
-      const wrap = document.getElementById(wrapId); const n = Number(val || 0);
-      wrap.classList.toggle("empty", n <= 0);
-      wrap.innerHTML = n > 0 ? `Còn <b id="${spanId}">${n}</b>` : `Hết (<b id="${spanId}">0</b>)`;
+
+    async function loadStock() {
+      try { applyStock(await api("/api/stock")); } catch (_) {}
     }
-    async function loadStock() { try { applyStockData(await api("/api/stock")); } catch (_) {} }
+
     async function loadMe() {
       if (!token) return renderMe();
-      try { me = (await api("/api/me")).user; } catch (_) { token = ""; safeDel(TOKEN_KEY); me = null; }
+      try {
+        me = (await api("/api/me")).user;
+      } catch (_) {
+        token = ""; sDel(TK); me = null;
+      }
       renderMe();
     }
-    async function loadBalanceHistory() {
-      if (!token) return;
-      try {
-        const rows = (await api("/api/balance-history")).history || [];
-        document.getElementById("myHistoryBody").innerHTML = rows.length
-          ? rows.map((r) => `<tr><td>${r.time}</td><td style="color:${Number(r.amount)>=0?"#34d399":"#fb7185"};font-weight:700;">${Number(r.amount)>=0?"+":""}${fmt(r.amount)}</td><td>${r.note||""}</td></tr>`).join("")
-          : `<tr><td colspan="3" style="color:var(--muted);">Chưa có biến động.</td></tr>`;
-      } catch (e) { toast(e.message); }
+
+    function switchBoard(m) { board = m; renderLb(); }
+
+    function renderLb() {
+      const info = lb[board];
+      if (!info) return;
+      const rows = info.leaderboard || [];
+      document.getElementById("lbRows").innerHTML = rows.length
+        ? rows.map((x, i) => '<div class="row-card"><span>#' + (i + 1) + ' <b>' + esc(x.username) + '</b></span><b style="color:var(--cyan)">' + fmt(x.total) + '</b></div>').join("")
+        : '<div style="color:var(--muted);padding:10px 0">Chưa có dữ liệu xếp hạng.</div>';
+      document.getElementById("prevTop").textContent = info.prev?.top1
+        ? "Kỳ trước (" + info.prev.cycleId + "): Top 1 " + info.prev.top1 + " · Không phát thưởng"
+        : "";
     }
-    function switchBoard(mode) { boardMode = mode; renderBoard(); }
-    function renderBoard() {
-      const isMonth = boardMode === "monthly";
-      document.getElementById("boardRewardTitle").textContent = isMonth ? "Top 1 Tháng thưởng: 1 web bán key tự động" : "Top 1 Tuần thưởng: +500đ số dư";
-      const info = lbData[boardMode]; if (!info) return;
-      const list = info.leaderboard || [];
-      document.getElementById("lbRows").innerHTML = list.length
-        ? list.map((x, i) => `<div class="lb-row"><span>#${i+1} <b>${x.username}</b></span><b style="color:var(--cyan);">${fmt(x.total)}</b></div>`).join("")
-        : `<div style="color:var(--muted);">Chưa có dữ liệu.</div>`;
-      const prev = info.prev?.top1;
-      document.getElementById("prevTop").textContent = prev ? `Kỳ trước (${info.prev.cycleId}): Top 1 ${prev}` : "";
-      renderTimer();
-    }
-    function renderTimer() {
-      const resetAt = Number(lbData[boardMode]?.resetAt || 0); if (!resetAt) return;
-      const diff = Math.max(0, resetAt - Date.now());
-      const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
-      document.getElementById("lbTimer").textContent = `Reset sau: ${d}d ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-    }
-    async function loadLeaderboard() {
+
+    async function loadLb() {
       try {
         const d = await api("/api/leaderboard");
-        lbData.weekly = d.weekly || { leaderboard: d.leaderboard || [], resetAt: d.resetAt, cycleId: d.cycleId, prev: d.prevWeek };
-        lbData.monthly = d.monthly || { leaderboard: [], resetAt: 0, cycleId: "", prev: null };
-        renderBoard();
+        lb.weekly = d.weekly;
+        lb.monthly = d.monthly;
+        renderLb();
       } catch (_) {}
     }
-    async function login() {
+
+    async function auth(mode) {
       try {
-        const username = document.getElementById("authUser").value.trim(), password = document.getElementById("authPass").value;
-        const d = await api("/api/login", { method: "POST", body: JSON.stringify({ username, password }) });
-        token = d.user.username; safeSet(TOKEN_KEY, token); me = d.user;
-        if (d.adminAuth) { adminAuth = d.adminAuth; safeSet(ADMIN_KEY, JSON.stringify(adminAuth)); }
-        closeAuthModal(); renderMe(); loadBalanceHistory(); toast("Đăng nhập thành công");
-      } catch (e) { toast(e.message); }
+        const u = document.getElementById("uIn").value.trim();
+        const p = document.getElementById("pIn").value;
+        const d = await api("/api/" + mode, { method: "POST", body: JSON.stringify({ username: u, password: p }) });
+        token = d.user.username;
+        sSet(TK, token);
+        me = d.user;
+        if (d.adminAuth) {
+          adminAuth = d.adminAuth;
+          sSet(AK, JSON.stringify(adminAuth));
+        } else {
+          adminAuth = null;
+          sDel(AK);
+        }
+        closeAuth();
+        renderMe();
+        toast(mode === "login" ? "Đăng nhập thành công" : "Đăng ký thành công");
+      } catch (e) {
+        toast(e.message);
+      }
     }
-    async function registerUser() {
-      try {
-        const username = document.getElementById("authUser").value.trim(), password = document.getElementById("authPass").value;
-        const d = await api("/api/register", { method: "POST", body: JSON.stringify({ username, password }) });
-        token = d.user.username; safeSet(TOKEN_KEY, token); me = d.user;
-        closeAuthModal(); renderMe(); loadBalanceHistory(); toast("Đăng ký thành công");
-      } catch (e) { toast(e.message); }
+
+    function logout() {
+      token = ""; adminAuth = null; me = null;
+      sDel(TK); sDel(AK);
+      switchView("shop");
+      renderMe();
+      toast("Đã đăng xuất");
     }
-    function logout() { token = ""; adminAuth = null; me = null; safeDel(TOKEN_KEY); safeDel(ADMIN_KEY); switchView("shop"); renderMe(); }
+
     async function buyKeys() {
-      if (isBuying) return;
-      if (!me) { openAuthModal(); return toast("Vui lòng đăng nhập"); }
-      if (selectedType === "ctv" && !canBuyCtv()) return toast("Chỉ tài khoản CTV mới mua được gói CTV");
-      isBuying = true; renderQty();
+      if (buying) return;
+      if (!me) { openAuth(); return toast("Đăng nhập trước khi mua"); }
+      buying = true;
+      renderQty();
       try {
-        const quantity = Math.max(1, Math.min(500, Math.floor(Number(document.getElementById("qtyInput").value) || 1)));
-        const requestId = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-        const d = await api("/api/buy", { method: "POST", body: JSON.stringify({ quantity, keyType: selectedType, requestId }) });
-        me.balance = d.balance; me.total_spent = d.total_spent; me.keys_bought = d.keys_bought; me.key_history = d.key_history;
-        lastBoughtKeys = dedupeKeys(d.keys || []); renderBoughtKeys(); applyStockData(d); renderMe(); loadLeaderboard(); loadBalanceHistory();
-        toast(`Giao ${lastBoughtKeys.length} key thành công`);
-      } catch (e) { toast(e.message); } finally { isBuying = false; renderQty(); }
+        const q = Math.max(1, Math.min(500, Math.floor(Number(document.getElementById("qtyInput").value) || 1)));
+        const d = await api("/api/buy", {
+          method: "POST",
+          body: JSON.stringify({
+            quantity: q,
+            keyType: sel,
+            requestId: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+          }),
+        });
+        me.balance = d.balance;
+        me.total_spent = d.total_spent;
+        me.keys_bought = d.keys_bought;
+        me.key_history = d.key_history;
+        lastBought = dedupe(d.keys || []);
+        document.getElementById("boughtWrap").style.display = lastBought.length ? "grid" : "none";
+        document.getElementById("boughtList").innerHTML = lastBought.map((k) =>
+          '<div class="row-card"><span style="font-family:monospace">' + esc(k) + '</span><button class="btn btn-ghost btn-sm" onclick="copyText(\'' + esc(k) + '\',\'Đã copy key\')">Copy</button></div>'
+        ).join("");
+        applyStock(d);
+        renderMe();
+        loadLb();
+        toast("Giao key thành công");
+      } catch (e) {
+        toast(e.message);
+      } finally {
+        buying = false;
+        renderQty();
+      }
     }
+
     async function refreshAdmin() {
       try {
-        const d = await api("/api/admin/users"); admUsers = d.users || []; const s = d.stats || {};
-        document.getElementById("admUsersCnt").textContent = s.users || 0; document.getElementById("admRevenue").textContent = fmt(s.revenue);
-        document.getElementById("admSold").textContent = s.sold || 0; document.getElementById("admDeposited").textContent = fmt(s.deposited);
-        renderAdminMembers(); adminLoadKeys();
+        const d = await api("/api/admin/users");
+        document.getElementById("admMembers").innerHTML = (d.users || []).map((u) =>
+          '<tr><td><b>' + esc(u.username) + '</b></td><td>' + fmt(u.balance) + '</td><td>' + fmt(u.total_deposited) + '</td><td>' + fmt(u.total_spent) + '</td><td><button class="btn btn-ghost btn-sm" onclick="adminLock(\'' + esc(u.username) + '\')">' + (u.locked ? "Mở khóa" : "Khóa") + '</button></td></tr>'
+        ).join("");
+        adminLoadKeys();
       } catch (e) { toast(e.message); }
-    }
-    function renderAdminMembers() {
-      const q = (document.getElementById("admSearch").value || "").trim().toLowerCase();
-      const rows = admUsers.filter((u) => !q || u.username.toLowerCase().includes(q));
-      document.getElementById("admMembersBody").innerHTML = rows.map((u) => {
-        const role = u.role === "admin" ? "Admin" : (u.is_ctv ? "CTV" : "Member");
-        const btns = u.role === "admin" ? "" : `<button class="btn btn-ghost btn-sm" onclick="document.getElementById('admTargetUser').value='${u.username}'">Nạp</button><button class="btn btn-amber btn-sm" onclick="adminToggleCtv('${u.username}', ${!u.is_ctv})">${u.is_ctv ? "Hủy CTV" : "CTV"}</button><button class="btn btn-ghost btn-sm" onclick="showUserKeys('${u.username}')">Key</button>`;
-        return `<tr><td><b>${u.username}</b></td><td>${role}</td><td>${fmt(u.balance)}</td><td>${fmt(u.total_deposited)}</td><td>${fmt(u.total_spent)}</td><td style="display:flex;gap:5px;">${btns}</td></tr>`;
-      }).join("");
-    }
-    function showUserKeys(username) {
-      const u = admUsers.find((x) => x.username === username);
-      const keys = dedupeKeys((u?.key_history || []).flatMap((h) => h.keys || []));
-      const box = document.getElementById("admUserKeysBox"); box.style.display = "block";
-      box.textContent = keys.length ? `Key của ${username}:\n` + keys.join("\n") : `${username} chưa mua key.`;
-    }
-    async function adminToggleCtv(username, is_ctv) { try { await api("/api/admin/ctv", { method: "POST", body: JSON.stringify({ username, is_ctv }) }); toast("Đã cập nhật CTV"); refreshAdmin(); } catch (e) { toast(e.message); } }
-    async function adminBalance(sign) {
-      try {
-        const username = document.getElementById("admTargetUser").value.trim(); let amount = Number(document.getElementById("admAmount").value);
-        if (!username || !Number.isFinite(amount) || amount === 0) return toast("Nhập tài khoản và số tiền");
-        amount = sign > 0 ? Math.abs(amount) : -Math.abs(amount);
-        await api("/api/admin/balance", { method: "POST", body: JSON.stringify({ username, amount, note: document.getElementById("admNote").value.trim() }) });
-        toast("Đã cập nhật số dư"); refreshAdmin();
-      } catch (e) { toast(e.message); }
-    }
-    async function adminWeeklyReset() { if (!confirm("Chốt Top 1 (+500đ) và reset tuần?")) return; try { await api("/api/admin/weekly-reset", { method: "POST", body: "{}" }); toast("Đã reset tuần"); refreshAdmin(); loadLeaderboard(); } catch (e) { toast(e.message); } }
-    async function adminMonthlyReset() { if (!confirm("Chốt Top 1 Tháng (1 web key) và reset tháng?")) return; try { await api("/api/admin/monthly-reset", { method: "POST", body: "{}" }); toast("Đã reset tháng"); refreshAdmin(); loadLeaderboard(); } catch (e) { toast(e.message); } }
-    async function adminLoadKeys() {
-      const keyType = document.getElementById("admStockType").value;
-      try { const d = await api(`/api/admin/keys?type=${encodeURIComponent(keyType)}`); if (d.stocks) applyStockData({ stocks: d.stocks }); const uniq = dedupeKeys(d.keys || []); document.getElementById("admKeysPreview").textContent = uniq.length ? uniq.join("\n") : `Kho ${keyType} trống.`; } catch (e) { toast(e.message); }
-    }
-    async function adminAddKeys() {
-      const keyType = document.getElementById("admStockType").value; const keys = dedupeKeys(document.getElementById("admKeysText").value.split(/\r?\n/));
-      if (!keys.length) return toast("Nhập ít nhất 1 key");
-      try { await api("/api/admin/keys", { method: "POST", body: JSON.stringify({ keyType, keys }) }); document.getElementById("admKeysText").value = ""; toast("Đã thêm key"); adminLoadKeys(); } catch (e) { toast(e.message); }
-    }
-    async function adminClearKeys() {
-      const keyType = document.getElementById("admStockType").value; if (!confirm(`Xóa toàn bộ kho ${keyType}?`)) return;
-      try { await api("/api/admin/keys/delete", { method: "POST", body: JSON.stringify({ keyType, clearAll: true }) }); toast("Đã xóa kho"); adminLoadKeys(); } catch (e) { toast(e.message); }
     }
 
-    // Galaxy đa lớp (tinh vân + dải bụi + 3 tầng sao + sao băng + lò xo sway)
+    async function adminLock(u) {
+      try {
+        await api("/api/admin/lock", { method: "POST", body: JSON.stringify({ username: u }) });
+        toast("Đã cập nhật trạng thái");
+        refreshAdmin();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function adminBal(sign) {
+      try {
+        const u = document.getElementById("admUser").value.trim();
+        const a = Number(document.getElementById("admAmt").value);
+        if (!u || !a) return toast("Nhập tài khoản & số tiền");
+        await api("/api/admin/balance", {
+          method: "POST",
+          body: JSON.stringify({ username: u, amount: sign > 0 ? Math.abs(a) : -Math.abs(a), note: document.getElementById("admNote").value.trim() }),
+        });
+        toast("Đã cập nhật số dư");
+        refreshAdmin();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function adminReset(m) {
+      try {
+        await api("/api/admin/" + (m === "weekly" ? "weekly-reset" : "monthly-reset"), { method: "POST", body: "{}" });
+        toast("Đã reset bảng xếp hạng");
+        loadLb();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function adminLoadKeys() {
+      const t = document.getElementById("admType").value;
+      try {
+        const d = await api("/api/admin/keys?type=" + encodeURIComponent(t));
+        if (d.stocks) applyStock({ stocks: d.stocks });
+        document.getElementById("admKeysBox").textContent = dedupe(d.keys || []).join("\n") || "Kho trống.";
+      } catch (e) { toast(e.message); }
+    }
+
+    async function adminAddKeys() {
+      const t = document.getElementById("admType").value;
+      const keys = dedupe(document.getElementById("admKeysIn").value.split(/\r?\n/));
+      if (!keys.length) return toast("Chưa nhập key");
+      try {
+        const d = await api("/api/admin/keys", { method: "POST", body: JSON.stringify({ keyType: t, keys }) });
+        document.getElementById("admKeysIn").value = "";
+        toast("Đã thêm " + (d.added || 0) + " key");
+        adminLoadKeys();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function adminClearKeys() {
+      const t = document.getElementById("admType").value;
+      if (!confirm("Xóa toàn bộ kho " + t + "?")) return;
+      try {
+        await api("/api/admin/keys/delete", { method: "POST", body: JSON.stringify({ keyType: t, clearAll: true }) });
+        toast("Đã xóa kho " + t);
+        adminLoadKeys();
+      } catch (e) { toast(e.message); }
+    }
+
+    // Nền thiên hà 3D xanh dương - đen - điểm đỏ nhẹ
     const canvas = document.getElementById("galaxy");
     const ctx = canvas.getContext("2d");
-    let W = 0, H = 0, px = 0, py = 0, tx = 0, ty = 0, vx = 0, vy = 0;
-    const layers = [0, 1, 2].map((l) => Array.from({ length: l === 1 ? 260 : 120 }, (_, i) => {
-      const arm = (i % 3) * ((Math.PI * 2) / 3);
-      const dist = Math.pow(Math.random(), 0.68);
-      return { arm, dist, angle: arm + dist * 4.6 + (Math.random() - 0.5) * 0.65, r: (0.5 + Math.random() * 2.1) * (0.7 + l * 0.25), red: i % 14 === 0, gold: i % 23 === 0, tw: Math.random() * 6.28 };
+    let W = 0, H = 0;
+    const stars = Array.from({ length: 190 }, (_, i) => ({
+      a: Math.random() * Math.PI * 2,
+      r: Math.random(),
+      s: 0.6 + Math.random() * 1.9,
+      red: i % 13 === 0,
     }));
-    const meteors = [0, 1, 2].map((i) => ({ off: i * 0.33, speed: 0.00014 + i * 0.00003 }));
-
-    function resizeGalaxy() {
+    function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = innerWidth; H = innerHeight;
-      canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    window.addEventListener("resize", resizeGalaxy); resizeGalaxy();
-    function setTilt(x, y) { px = Math.max(-1, Math.min(1, x)); py = Math.max(-1, Math.min(1, y)); }
-    window.addEventListener("pointermove", (e) => setTilt((e.clientX / Math.max(1, W) - 0.5) * 2, (e.clientY / Math.max(1, H) - 0.5) * 2), { passive: true });
-    window.addEventListener("touchmove", (e) => { if (e.touches[0]) setTilt((e.touches[0].clientX / Math.max(1, W) - 0.5) * 2, (e.touches[0].clientY / Math.max(1, H) - 0.5) * 2); }, { passive: true });
-    async function enableGyro() {
-      try {
-        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-          if ((await DeviceOrientationEvent.requestPermission()) !== "granted") return toast("Gyro bị từ chối");
-        }
-        window.addEventListener("deviceorientation", (e) => { if (e.gamma != null && e.beta != null) setTilt(e.gamma / 26, (e.beta - 45) / 26); }, { passive: true });
-        toast("Đã bật Gyro thiên hà");
-      } catch { toast("Không hỗ trợ Gyro"); }
-    }
-
-    function drawGalaxy(t) {
-      vx = (vx + (px - tx) * 0.042) * 0.85; vy = (vy + (py - ty) * 0.042) * 0.85;
-      tx += vx; ty += vy;
-
-      ctx.fillStyle = "#020510";
+    window.addEventListener("resize", resize);
+    resize();
+    function draw(t) {
+      ctx.fillStyle = "#02040d";
+      ctx.fillRect(0, 0, W, H);
+      const grad = ctx.createRadialGradient(W * 0.5, H * 0.5, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.6);
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.24)");
+      grad.addColorStop(0.45, "rgba(37, 99, 235, 0.14)");
+      grad.addColorStop(1, "rgba(2, 4, 13, 0)");
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      const cx = W * 0.5 + tx * 48;
-      const cy = H * 0.56 + ty * 32;
-      const rad = Math.max(W, H) * 0.62;
-
-      const core = ctx.createRadialGradient(cx, cy, 8, cx, cy, rad);
-      core.addColorStop(0, "rgba(224, 242, 254, 0.36)");
-      core.addColorStop(0.18, "rgba(56, 189, 248, 0.36)");
-      core.addColorStop(0.46, "rgba(37, 99, 235, 0.22)");
-      core.addColorStop(0.72, "rgba(109, 40, 217, 0.12)");
-      core.addColorStop(1, "rgba(2, 5, 16, 0)");
-      ctx.fillStyle = core; ctx.fillRect(0, 0, W, H);
-
-      const red = ctx.createRadialGradient(W * 0.86 - tx * 24, H * 0.78 - ty * 16, 6, W * 0.86, H * 0.78, Math.max(W, H) * 0.38);
-      red.addColorStop(0, "rgba(244, 63, 94, 0.22)"); red.addColorStop(1, "rgba(244, 63, 94, 0)");
-      ctx.fillStyle = red; ctx.fillRect(0, 0, W, H);
-
-      layers.forEach((arr, l) => {
-        ctx.save();
-        ctx.translate(cx + tx * (l - 1) * 18, cy + ty * (l - 1) * 12);
-        ctx.rotate(Math.sin(t * 0.0005 + l) * 0.07 + tx * (0.1 + l * 0.04));
-        ctx.scale(1, 0.44 + l * 0.04);
-        const rot = t * (0.00018 + l * 0.00005) + tx * 0.35;
-        for (const s of arr) {
-          const a = s.angle + rot;
-          const r = s.dist * rad * (0.68 + l * 0.14);
-          const x = Math.cos(a) * r, y = Math.sin(a) * r;
-          const pulse = 0.5 + 0.5 * Math.sin(t * 0.0028 + s.tw);
-          ctx.fillStyle = s.red ? `rgba(251,113,133,${0.86 * pulse})` : (s.gold ? `rgba(254,240,138,${0.86 * pulse})` : `rgba(186,230,253,${0.78 * pulse})`);
-          ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
-      });
-
-      for (const m of meteors) {
-        const p = (t * m.speed + m.off) % 1;
-        if (p < 0.22) {
-          const u = p / 0.22;
-          const sx = W * (0.12 + u * 0.78) + tx * 22;
-          const sy = H * (0.08 + u * 0.42);
-          const g = ctx.createLinearGradient(sx, sy, sx - 125, sy - 46);
-          g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(1, "rgba(56,189,248,0)");
-          ctx.strokeStyle = g; ctx.lineWidth = 2.1;
-          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 125, sy - 46); ctx.stroke();
-        }
+      ctx.save();
+      ctx.translate(W * 0.5, H * 0.52);
+      ctx.scale(1, 0.48);
+      for (const s of stars) {
+        const angle = s.a + t * 0.00018;
+        const rad = s.r * Math.max(W, H) * 0.56;
+        ctx.fillStyle = s.red ? "rgba(251, 113, 133, 0.85)" : "rgba(186, 230, 253, 0.82)";
+        ctx.beginPath();
+        ctx.arc(Math.cos(angle) * rad, Math.sin(angle) * rad, s.s, 0, Math.PI * 2);
+        ctx.fill();
       }
-      requestAnimationFrame(drawGalaxy);
+      ctx.restore();
+      requestAnimationFrame(draw);
     }
-    requestAnimationFrame(drawGalaxy);
+    requestAnimationFrame(draw);
 
-    renderMe(); loadStock(); loadLeaderboard(); loadMe().then(loadBalanceHistory); setInterval(renderTimer, 1000);
+    renderMe();
+    loadStock();
+    loadLb();
+    loadMe();
   </script>
 </body>
 </html>
