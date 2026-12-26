@@ -162,6 +162,33 @@
       gap: 16px;
     }
 
+    .mini-cd {
+      position: sticky;
+      top: calc(64px + env(safe-area-inset-top));
+      z-index: 24;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(13, 27, 68, 0.94), rgba(28, 11, 36, 0.92));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+    .mini-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 950;
+      color: #bae6fd;
+      background: rgba(2, 6, 18, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .surface {
       background: linear-gradient(165deg, rgba(13, 27, 68, 0.78), rgba(4, 9, 24, 0.92));
       backdrop-filter: blur(22px);
@@ -345,7 +372,7 @@
     }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
     th, td { padding: 9px 7px; border-bottom: 1px solid rgba(56, 189, 248, 0.16); text-align: left; white-space: nowrap; }
     th { color: var(--muted); font-weight: 700; }
 
@@ -408,6 +435,7 @@
         </div>
       </div>
       <div class="top-actions">
+        <button class="chip" onclick="openNotice()">Đếm ngược</button>
         <button class="chip chip-accent" onclick="openQr()">Nạp tiền</button>
         <button class="chip" id="btnAdmin" style="display:none" onclick="switchView('admin')">Admin</button>
         <button class="chip" id="btnLogout" style="display:none" onclick="logout()">Thoát</button>
@@ -416,6 +444,19 @@
   </header>
 
   <main class="wrap">
+    <div id="miniCountdown" class="mini-cd" role="status" aria-live="polite">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong style="color:var(--gold)">Hẹn giờ</strong>
+        <span id="miniCdClock" class="mini-clock">15.00s</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" id="miniToggleBtn" onclick="toggleTimer()">Chạy</button>
+        <button class="btn btn-ghost btn-sm" onclick="addTimerSec(5)">+5s</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetTimer()">Đặt lại</button>
+        <button class="btn btn-ghost btn-sm" onclick="openNotice()">Mở bảng</button>
+      </div>
+    </div>
+
     <div id="shopView" class="stack">
       <section class="stats">
         <div class="stat">
@@ -439,6 +480,7 @@
       <div class="nav-bar">
         <div class="seg">
           <button id="tBuy" class="active" onclick="setSec('buy')">Mua Key</button>
+          <button id="tLedger" onclick="setSec('ledger')">Biến Động Số Dư</button>
           <button id="tKeys" onclick="setSec('keys')">Kho Key</button>
           <button id="tTop" onclick="setSec('top')">Top Thi Đua</button>
         </div>
@@ -488,6 +530,21 @@
             <button class="btn btn-ghost btn-sm" onclick="copyList(lastBought)">Copy tất cả</button>
           </div>
           <div id="boughtList"></div>
+        </div>
+      </section>
+
+      <section class="surface stack" id="secLedger" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong>Lịch Sử Biến Động Số Dư</strong>
+          <button class="btn btn-ghost btn-sm" onclick="loadLedger()">Làm mới</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Thời gian</th><th>Loại</th><th>Trước</th><th>Biến động</th><th>Sau</th><th>Ghi chú</th></tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
         </div>
       </section>
 
@@ -559,6 +616,33 @@
     </div>
   </main>
 
+  <div id="noticeModal" class="modal" onclick="if(event.target===this)closeNotice()">
+    <div class="surface stack" style="width:100%;max-width:440px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <strong style="font-size:1.05rem">Thông Báo &amp; Hẹn Giờ</strong>
+        <span class="pill-discount">Không cần đăng nhập</span>
+      </div>
+      <div id="timerDisplay" style="text-align:center;font-size:2.5rem;font-weight:950;color:var(--cyan);font-family:ui-monospace,monospace;padding:14px;border-radius:16px;background:rgba(2,6,18,0.92);border:1px solid var(--line);font-variant-numeric:tabular-nums">15.00s</div>
+      <div class="grid-2">
+        <input id="customMin" class="input" type="number" min="0" max="999" value="0" placeholder="Phút" oninput="applyCustomInput()" />
+        <input id="customSec" class="input" type="number" min="0" max="86400" step="0.01" value="15" placeholder="Giây (vd: 7.5)" oninput="applyCustomInput()" />
+      </div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" onclick="addTimerSec(-5)">-5s</button>
+        <button class="btn btn-ghost btn-sm" onclick="setTimerSec(5)">5s</button>
+        <button class="btn btn-ghost btn-sm" onclick="setTimerSec(15)">15s</button>
+        <button class="btn btn-ghost btn-sm" onclick="setTimerSec(45)">45s</button>
+        <button class="btn btn-ghost btn-sm" onclick="addTimerSec(5)">+5s</button>
+        <button class="btn btn-ghost btn-sm" onclick="addTimerSec(15)">+15s</button>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-primary" id="mainToggleBtn" onclick="toggleTimer()">Bắt đầu</button>
+        <button class="btn btn-ghost" onclick="resetTimer()">Đặt lại</button>
+      </div>
+      <button class="btn btn-ghost" onclick="closeNotice()">Đóng thông báo</button>
+    </div>
+  </div>
+
   <div id="authModal" class="modal" onclick="if(event.target===this)closeAuth()">
     <div class="surface stack" style="width:100%;max-width:400px">
       <strong style="font-size:1.05rem">Đăng nhập / Đăng ký</strong>
@@ -588,6 +672,7 @@
     const API_BASE = "https://holy-haze-2d82.phanchivy260k.workers.dev";
     const TK = "chivy_kv_tk";
     const AK = "chivy_kv_adm";
+    const TIMER_KEY = "chivy_timer_v1";
     const LABELS = { vhn: "Key VHN 1h", plus: "Key Dịch vụ Plus", pro: "Key Dịch vụ Pro" };
 
     const sGet = (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } };
@@ -604,6 +689,7 @@
     let prices = { vhn: 1000, plus: 1100, pro: 1300 };
     let stocks = { vhn: 0, plus: 0, pro: 0 };
     let lb = { weekly: null, monthly: null };
+    let ledger = [];
     let lastBought = [];
     let myKeys = [];
     let buying = false;
@@ -625,6 +711,108 @@
     const openQr = () => { document.getElementById("qrModal").style.display = "grid"; };
     const closeQr = () => { document.getElementById("qrModal").style.display = "none"; };
 
+    // Bộ đếm ngược tự chỉnh có mili-giây + mini
+    let timerDurationMs = 15000, timerRemainingMs = 15000, timerRunning = false, timerEndAt = 0, timerRaf = 0;
+
+    function syncInputsFromMs(ms) {
+      const totalSec = ms / 1000;
+      const mins = Math.floor(totalSec / 60);
+      const secs = Number((totalSec % 60).toFixed(2));
+      const mEl = document.getElementById("customMin");
+      const sEl = document.getElementById("customSec");
+      if (mEl) mEl.value = mins;
+      if (sEl) sEl.value = secs;
+    }
+
+    function saveTimerState() {
+      sSet(TIMER_KEY, JSON.stringify({
+        durationMs: timerDurationMs,
+        remainingMs: timerRunning ? Math.max(0, timerEndAt - performance.now()) : timerRemainingMs,
+        running: timerRunning,
+        savedAtWall: Date.now(),
+      }));
+    }
+
+    function loadTimerState() {
+      try {
+        const raw = JSON.parse(sGet(TIMER_KEY) || "null");
+        if (!raw || !Number(raw.durationMs)) return;
+        timerDurationMs = Math.max(100, Number(raw.durationMs));
+        let rem = Math.max(0, Number(raw.remainingMs ?? timerDurationMs));
+        if (raw.running) {
+          const elapsed = Math.max(0, Date.now() - Number(raw.savedAtWall || Date.now()));
+          rem = Math.max(0, rem - elapsed);
+        }
+        timerRemainingMs = rem;
+        syncInputsFromMs(timerDurationMs);
+        if (rem > 0 && raw.running) {
+          timerEndAt = performance.now() + rem;
+          timerRunning = true;
+          timerRaf = requestAnimationFrame(tickTimer);
+        }
+      } catch (_) {}
+    }
+
+    const fmtTimer = (ms) => {
+      const safe = Math.max(0, Math.floor(ms));
+      const sec = Math.floor(safe / 1000), centi = Math.floor((safe % 1000) / 10);
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return m > 0
+        ? `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(centi).padStart(2, "0")}`
+        : `${String(s).padStart(2, "0")}.${String(centi).padStart(2, "0")}s`;
+    };
+
+    function renderTimer() {
+      const txt = fmtTimer(timerRemainingMs);
+      document.getElementById("timerDisplay").textContent = txt;
+      document.getElementById("miniCdClock").textContent = txt;
+      document.getElementById("mainToggleBtn").textContent = timerRunning ? "Tạm dừng" : (timerRemainingMs <= 0 ? "Chạy lại" : "Bắt đầu");
+      document.getElementById("miniToggleBtn").textContent = timerRunning ? "Dừng" : (timerRemainingMs <= 0 ? "Chạy lại" : "Chạy");
+    }
+
+    function tickTimer() {
+      if (!timerRunning) return;
+      timerRemainingMs = Math.max(0, timerEndAt - performance.now());
+      renderTimer();
+      if (timerRemainingMs <= 0) { timerRunning = false; saveTimerState(); renderTimer(); return toast("Hết giờ!"); }
+      timerRaf = requestAnimationFrame(tickTimer);
+    }
+
+    function toggleTimer() {
+      if (timerRunning) { timerRemainingMs = Math.max(0, timerEndAt - performance.now()); timerRunning = false; cancelAnimationFrame(timerRaf); }
+      else { if (timerRemainingMs <= 0) timerRemainingMs = timerDurationMs; timerEndAt = performance.now() + timerRemainingMs; timerRunning = true; timerRaf = requestAnimationFrame(tickTimer); }
+      saveTimerState(); renderTimer();
+    }
+
+    function resetTimer() { timerRunning = false; cancelAnimationFrame(timerRaf); timerRemainingMs = timerDurationMs; saveTimerState(); renderTimer(); }
+
+    function setTimerSec(sec) {
+      const ms = Math.max(100, Math.min(86400000, Number(sec) * 1000));
+      timerDurationMs = ms; timerRemainingMs = ms; timerRunning = false; cancelAnimationFrame(timerRaf);
+      syncInputsFromMs(ms); saveTimerState(); renderTimer();
+    }
+
+    function addTimerSec(deltaSec) {
+      const cur = timerRunning ? Math.max(0, timerEndAt - performance.now()) : timerRemainingMs;
+      const next = Math.max(0, Math.min(86400000, cur + Number(deltaSec) * 1000));
+      timerDurationMs = Math.max(1000, next || timerDurationMs); timerRemainingMs = next;
+      if (timerRunning) {
+        if (next <= 0) { timerRunning = false; cancelAnimationFrame(timerRaf); }
+        else timerEndAt = performance.now() + next;
+      }
+      syncInputsFromMs(next); saveTimerState(); renderTimer();
+    }
+
+    function applyCustomInput() {
+      const m = Math.max(0, Math.floor(Number(document.getElementById("customMin")?.value) || 0));
+      const s = Math.max(0, Number(document.getElementById("customSec")?.value) || 0);
+      const ms = (m * 60 + s) * 1000;
+      if (ms > 0) setTimerSec(ms / 1000);
+    }
+
+    const openNotice = () => { document.getElementById("noticeModal").style.display = "grid"; renderTimer(); };
+    function closeNotice() { document.getElementById("noticeModal").style.display = "none"; document.getElementById("miniCountdown").style.display = "flex"; renderTimer(); }
+
     function copyText(txt, okMsg) {
       navigator.clipboard?.writeText(txt).then(() => toast(okMsg || "Đã copy")).catch(() => toast("Không thể copy tự động"));
     }
@@ -642,11 +830,12 @@
     }
 
     function setSec(s) {
-      ["buy", "keys", "top"].forEach((x) => {
+      ["buy", "ledger", "keys", "top"].forEach((x) => {
         const cap = x[0].toUpperCase() + x.slice(1);
         document.getElementById("sec" + cap).style.display = x === s ? "grid" : "none";
         document.getElementById("t" + cap).classList.toggle("active", x === s);
       });
+      if (s === "ledger") loadLedger();
       if (s === "keys") loadMe();
       if (s === "top") loadLb();
     }
@@ -675,6 +864,20 @@
       document.getElementById("btnBuy").disabled = buying;
     }
 
+    function renderLedger() {
+      const body = document.getElementById("ledgerBody");
+      if (!ledger.length) {
+        body.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Chưa có biến động số dư.</td></tr>';
+        return;
+      }
+      body.innerHTML = ledger.map((x) => {
+        const d = Number(x.amount || 0);
+        const color = d >= 0 ? "var(--mint)" : "var(--red)";
+        const sign = d >= 0 ? "+" : "";
+        return `<tr><td>${esc(x.time)}</td><td>${esc(x.type || "tx")}</td><td>${fmt(x.before)}</td><td style="color:${color};font-weight:800">${sign}${fmt(d)}</td><td>${fmt(x.after)}</td><td>${esc(x.note || "")}</td></tr>`;
+      }).join("");
+    }
+
     function renderMe() {
       const isAdm = me?.role === "admin" && adminAuth;
       document.getElementById("btnAdmin").style.display = isAdm ? "inline-flex" : "none";
@@ -688,6 +891,7 @@
         document.getElementById("spentVal").textContent = "0 đ";
         document.getElementById("keysBoughtVal").textContent = "0";
         document.getElementById("myKeysBox").textContent = "Vui lòng đăng nhập để xem kho key.";
+        ledger = []; renderLedger();
         return renderQty();
       }
 
@@ -699,6 +903,8 @@
       document.getElementById("keysBoughtVal").textContent = me.keys_bought || 0;
       myKeys = dedupe((me.key_history || []).flatMap((h) => h.keys || []));
       document.getElementById("myKeysBox").textContent = myKeys.length ? myKeys.join("\n") : "Chưa có key nào.";
+      ledger = Array.isArray(me.balance_history) ? me.balance_history : [];
+      renderLedger();
       renderQty();
     }
 
@@ -741,6 +947,15 @@
       renderMe();
     }
 
+    async function loadLedger() {
+      if (!token) return renderLedger();
+      try {
+        const d = await api("/api/balance-history");
+        ledger = d.history || [];
+        renderLedger();
+      } catch (_) {}
+    }
+
     function switchBoard(m) { board = m; renderLb(); }
 
     function renderLb() {
@@ -781,6 +996,7 @@
         }
         closeAuth();
         renderMe();
+        loadLedger();
         toast(mode === "login" ? "Đăng nhập thành công" : "Đăng ký thành công");
       } catch (e) {
         toast(e.message);
@@ -821,6 +1037,7 @@
         ).join("");
         applyStock(d);
         renderMe();
+        loadLedger();
         loadLb();
         toast("Giao key thành công");
       } catch (e) {
@@ -860,6 +1077,7 @@
         });
         toast("Đã cập nhật số dư");
         refreshAdmin();
+        loadLedger();
       } catch (e) { toast(e.message); }
     }
 
@@ -946,10 +1164,13 @@
     }
     requestAnimationFrame(draw);
 
+    loadTimerState();
+    openNotice();
+    renderTimer();
     renderMe();
     loadStock();
     loadLb();
-    loadMe();
+    loadMe().then(loadLedger);
   </script>
 </body>
 </html>
